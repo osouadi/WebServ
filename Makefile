@@ -1,6 +1,6 @@
 NAME = webserv
 
-TMP = '"/goinfre/"'
+TMP = '"/tmp/"'
 
 FLAG = -Wextra -Werror -Wall -std=c++98 -DTMP=$(TMP)
 

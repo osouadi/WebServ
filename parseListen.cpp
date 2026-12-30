@@ -34,7 +34,6 @@ void	partIP(string str, vector<int>& IP, vector<int>& PORT, int p)
 	vector<string>	strIP;
 	vector<string>	listen;
 	size_t			i = 0;
-	int				dot = 0;
 	int				nbr;
 
 	splitWithSep(str, listen, ":");
@@ -43,8 +42,6 @@ void	partIP(string str, vector<int>& IP, vector<int>& PORT, int p)
 	i = 0;
 	while (listen[0][i])
 	{
-		if (listen[0][i] == '.')
-			dot++;
 		if (listen[0][i] != '.' && !isdigit(listen[0][i]))
 			throw runtime_error("Invalid IP: must be digit");
 		i++;
