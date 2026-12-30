@@ -47,9 +47,9 @@ Temporary files go to `/tmp/`. Change `TMP` in the Makefile to use another folde
 
 ## Team
 
-- [osouadi](https://github.com/osouadi) (me): HTTP responses, `GET`/`POST`/`DELETE` handling, static files, uploads, directory listing, sessions, error pages and CGI
+- [osouadi](https://github.com/osouadi) (me): URL parsing, HTTP responses, `GET`/`POST`/`DELETE` handling, static files, uploads, directory listing, sessions, error pages and CGI, from the request passed to the script to parsing its output
 - ebabkran: event loop and connection handling
-- ybahmaz: request parsing and configuration file
+- ybahmaz: HTTP request parsing and configuration file
 
 ## What I learned
 
