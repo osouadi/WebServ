@@ -1262,6 +1262,7 @@ void	Response::Delete(void)
 			if (!this->blue_print.conf.deleteStatic)
 				updateStatusCode(403);
 			DeleteStaticFile(this->path);
+			this->bodySize = 0;
 			if (!SendBuffer())
 				updateStatusCode(500);
 			if (this->request.at("connected").toBool())
@@ -1416,7 +1417,7 @@ void	Response::eventRequeue(void)
 		trackedFiles();
 		this->bodySize = 0;
 		this->status_code = 201;
-		this->location = this->path.erase(0, blue_print.conf.root.size());
+		this->location = removeExtraS(blue_print.wayPoint + "/" + this->path.substr(blue_print.conf.root.size()));
 		this->path = this->request.at("reqBody").toJson().at("nameFile").toString();
 		DeleteStaticFile(this->request.at("reqBody").toJson().at("nameFile").toString());
 		if (!SendBuffer())
@@ -1507,8 +1508,11 @@ std::string	Response::generateHttpHeaders()
 	if (this->location[0])
 		headers += "Location: " + this->location + "\r\n";
 	headers += "Date: " + getDate() + "\r\n";
-	headers += getContentType();
-	headers += getContentLength();
+	if (this->status_code != 204)
+	{
+		headers += getContentType();
+		headers += getContentLength();
+	}
 	if (this->Cookie[0] && !this->request.at("headers").toJson().at("cookie").toString()[0])
 		headers += "Set-Cookie: " + this->Cookie + "\r\n";
 	else if (request.at("headers").toJson().at("cookie").toString()[0])
